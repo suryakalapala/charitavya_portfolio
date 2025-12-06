@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Naga Charitavya Madala | Slide Portfolio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    /* ===== BASE ===== */
+    :root {
+      --bg: #0f172a;
+      --bg-soft: #111827;
+      --accent: #fbbf24;
+      --accent-soft: #fef3c7;
+      --text-main: #f9fafb;
+      --text-muted: #9ca3af;
+      --card-bg: rgba(15, 23, 42, 0.88);
+      --border: rgba(148, 163, 184, 0.5);
+      --radius-xl: 22px;
+      --shadow-soft: 0 20px 45px rgba(15, 23, 42, 0.85);
+      --transition: 0.35s ease;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #0b1220, #020617);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow: hidden; /* full slide experience */
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* ===== SLIDER WRAPPER ===== */
+    .app-shell {
+      height: 100vh;
+      width: 100vw;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .top-bar {
+      height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 1.5rem;
+      border-bottom: 1px solid rgba(30, 64, 175, 0.5);
+      background: linear-gradient(to right, rgba(15, 23, 42, 0.9), rgba(17, 24, 39, 0.95));
+      backdrop-filter: blur(16px);
+      flex-shrink: 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+
+    .brand-logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      background: radial-gradient(circle at top, #facc15, #b45309);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #111827;
+      font-weight: 700;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+    }
+
+    .brand-text-main {
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    .brand-text-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .top-links {
+      display: flex;
+      gap: 0.7rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .top-links span {
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid rgba(55, 65, 81, 0.7);
+      background: rgba(15, 23, 42, 0.7);
+    }
+
+    /* ===== SLIDES CONTAINER ===== */
+    .slider-container {
+      position: relative;
+      flex: 1;
+      overflow: hidden;
+    }
+
+    .slides {
+      height: 100%;
+      width: 100%;
+      position: relative;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.6rem;
+      opacity: 0;
+      transform: translateX(50px) scale(0.98);
+      transition: opacity var(--transition), transform var(--transition);
+      pointer-events: none;
+    }
+
+    .slide.active {
+      opacity: 1;
+      transform: translateX(0) scale(1);
+      pointer-events: auto;
+    }
+
+    .slide::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: url("background.jpeg.");
+      background-size: cover;
+      background-position: center;
+      filter: brightness(0.28);
+      z-index: -2;
+    }
+
+    .slide::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at top left, rgba(251, 191, 36, 0.28), transparent),
+        radial-gradient(circle at bottom right, rgba(15, 23, 42, 0.96), rgba(15, 23, 42, 0.98));
+      z-index: -1;
+    }
+
+    /* ===== CARD INSIDE SLIDE ===== */
+    .card {
+      max-width: 1050px;
+      width: 100%;
+      border-radius: var(--radius-xl);
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-soft);
+      padding: 1.6rem 1.7rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: 1.2rem;
+    }
+
+    .card-full {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 0.9rem;
+      gap: 0.5rem;
+    }
+
+    .card-title {
+      font-size: 1.15rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent-soft);
+    }
+
+    .card-subtitle {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .badge {
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.22rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid rgba(250, 204, 21, 0.5);
+      background: rgba(15, 23, 42, 0.8);
+      color: var(--accent-soft);
+    }
+
+    .badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    .text-main {
+      font-size: 1rem;
+      color: #e5e7eb;
+    }
+
+    .text-main strong {
+      font-weight: 600;
+      color: #fefce8;
+    }
+
+    .text-muted {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+    }
+
+    .grid-two {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 1rem;
+      margin-top: 0.8rem;
+    }
+
+    /* ===== HERO NAME SLIDE ===== */
+    .hero-name-box {
+      text-align: center;
+      padding: 1.3rem 0.4rem 0.8rem;
+    }
+
+    .hero-tagline {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
+    .hero-avatar {
+      width: 190px;
+      height: 190px;
+      border-radius: 50%;
+      margin: 0 auto 1.1rem;
+      padding: 4px;
+      background: conic-gradient(from 220deg, #facc15, #fb923c, #fbbf24, #facc15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-avatar img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid #020617;
+    }
+
+    .hero-name {
+      font-size: 3rem;
+      font-weight: 700;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+    }
+
+    .hero-role {
+      margin-top: 1rem;
+      font-size: 1.3rem;
+      color: #e5e7eb;
+    }
+
+    .hero-sub {
+      margin-top: 0.6rem;
+      font-size: 1.05rem;
+      color: var(--text-muted);
+    }
+
+    .hero-actions {
+      margin-top: 1.4rem;
+      display: flex;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .hero-btn {
+      border-radius: 999px;
+      border: 1px solid rgba(250, 204, 21, 0.6);
+      padding: 0.6rem 1.35rem;
+      font-size: 0.98rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: linear-gradient(135deg, #facc15, #fbbf24);
+      color: #111827;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.8);
+      text-decoration: none;
+    }
+
+    .hero-btn.secondary {
+      background: rgba(15, 23, 42, 0.9);
+      border-color: rgba(148, 163, 184, 0.8);
+      color: #e5e7eb;
+      box-shadow: none;
+    }
+
+    /* ===== PROFILE PANEL ===== */
+    .profile-panel {
+      border-radius: 18px;
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      background: radial-gradient(circle at top, rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.98));
+      padding: 1.1rem;
+    }
+
+    .profile-top {
+      display: flex;
+      gap: 0.9rem;
+      margin-bottom: 0.6rem;
+      align-items: center;
+    }
+
+    .avatar-wrap {
+      width: 100px;
+      height: 100px;
+      border-radius: 999px;
+      padding: 4px;
+      background: conic-gradient(from 220deg, #facc15, #fb923c, #fbbf24, #facc15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .avatar-wrap img {
+      width: 100%;
+      height: 100%;
+      border-radius: 999px;
+      object-fit: cover;
+      border: 4px solid #020617;
+    }
+
+    .profile-name {
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+
+    .profile-role {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .profile-meta {
+      font-size: 0.9rem;
+      color: #e5e7eb;
+      margin-top: 0.25rem;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.6rem;
+    }
+
+    .pill {
+      font-size: 0.84rem;
+      padding: 0.24rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid rgba(55, 65, 81, 0.8);
+      background: rgba(15, 23, 42, 0.9);
+      color: #e5e7eb;
+    }
+
+    .info-grid {
+      display: grid;
+      gap: 0.4rem;
+      margin-top: 0.6rem;
+      font-size: 0.9rem;
+    }
+
+    .info-label {
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-size: 0.78rem;
+    }
+
+    .info-value a {
+      color: #e5e7eb;
+      font-size: 0.92rem;
+    }
+
+    .divider {
+      border-top: 1px dashed rgba(75, 85, 99, 0.8);
+      margin: 0.8rem 0;
+    }
+
+    /* ===== LISTS & BLOCKS ===== */
+    .list-bullets {
+      margin-top: 0.4rem;
+      padding-left: 1.1rem;
+      font-size: 0.94rem;
+      color: #d1d5db;
+    }
+
+    .list-bullets li {
+      margin-bottom: 0.2rem;
+    }
+
+    .edu-list {
+      display: grid;
+      gap: 0.7rem;
+      margin-top: 0.5rem;
+      font-size: 0.94rem;
+    }
+
+    .edu-title {
+      font-weight: 600;
+      color: var(--accent-soft);
+    }
+
+    .edu-inst {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    .edu-meta {
+      color: #e5e7eb;
+      font-size: 0.88rem;
+    }
+
+    .pub-list {
+      list-style: none;
+      display: grid;
+      gap: 0.7rem;
+      font-size: 0.94rem;
+    }
+
+    .pub-title {
+      font-weight: 500;
+      color: var(--accent-soft);
+    }
+
+    .pub-venue {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-bottom: 0.1rem;
+    }
+
+    .skills-columns {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 1rem;
+      margin-top: 0.8rem;
+    }
+
+    .skills-heading {
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+      font-size: 0.98rem;
+      color: var(--accent-soft);
+    }
+
+    /* ===== NAVIGATION CONTROLS ===== */
+    .controls {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      pointer-events: none;
+      padding: 0 1.3rem;
+    }
+
+    .ctrl-btn {
+      pointer-events: auto;
+      width: 42px;
+      height: 42px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.8);
+      background: radial-gradient(circle at top, rgba(15, 23, 42, 0.96), rgba(15, 23, 42, 0.9));
+      color: #e5e7eb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .ctrl-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+    }
+
+    .dots {
+      position: absolute;
+      bottom: 1rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 0.5rem;
+      pointer-events: auto;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.7);
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .dot.active {
+      background: var(--accent);
+      transform: scale(1.3);
+    }
+
+    .slide-label {
+      position: absolute;
+      bottom: 1rem;
+      right: 1.4rem;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      background: rgba(15, 23, 42, 0.85);
+      padding: 0.2rem 0.5rem;
+      border-radius: 999px;
+      border: 1px solid rgba(55, 65, 81, 0.8);
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 900px) {
+      .card {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .top-bar {
+        padding-inline: 1rem;
+      }
+      .top-links {
+        display: none;
+      }
+      .skills-columns {
+        grid-template-columns: minmax(0,1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .slide {
+        padding: 1.1rem;
+      }
+      .card {
+        padding: 1.1rem 1rem;
+      }
+      .ctrl-btn {
+        width: 36px;
+        height: 36px;
+      }
+      .hero-name {
+        font-size: 2.4rem;
+        letter-spacing: 0.18em;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- TOP BAR -->
+    <header class="top-bar">
+      <div class="brand">
+        <div class="brand-logo">C</div>
+        <div>
+          <div class="brand-text-main">Naga Charitavya Madala</div>
+          <div class="brand-text-sub">B.Tech CSE · Data & ML Enthusiast</div>
+        </div>
+      </div>
+      <div class="top-links">
+        <span>Hero</span>
+        <span>Profile</span>
+        <span>About</span>
+        <span>Skills</span>
+        <span>Academics</span>
+        <span>Work</span>
+        <span>Projects</span>
+        <span>Publications</span>
+        <span>Contact</span>
+      </div>
+    </header>
+
+    <!-- SLIDER AREA -->
+    <div class="slider-container">
+      <div class="slides">
+        <!-- SLIDE 1: FULL NAME + AVATAR + BACKGROUND -->
+        <section class="slide active" data-title="Hero">
+          <div class="card card-full">
+            <div class="hero-name-box">
+              <p class="hero-tagline">Portfolio</p>
+
+              <div class="hero-avatar">
+                <img src="imagee.jpeg" alt="Naga Charitavya Madala">
+              </div>
+
+              <h1 class="hero-name">NAGA CHARITAVYA MADALA</h1>
+              <p class="hero-role">B.Tech · Computer Science & Engineering</p>
+              <p class="hero-sub">
+                SRM University-AP · Data & Machine Learning Enthusiast · Aspiring Software Engineer
+              </p>
+              <div class="hero-actions">
+                <a href="#" class="hero-btn" id="goProfile">
+                  Next: Profile
+                  <span>→</span>
+                </a>
+                <a href="#" class="hero-btn secondary" id="goAbout">
+                  Skip to About
+                </a>
+              </div>
+            </div>
+          </div>
+          <div class="slide-label">Slide 1 · Name, Photo & Background</div>
+        </section>
+
+        <!-- SLIDE 2: PROFILE -->
+        <section class="slide" data-title="Profile">
+          <div class="card card-full">
+            <div>
+              <div class="card-header">
+                <h2 class="card-title">Profile</h2>
+                <span class="card-subtitle">Basic details & quick view</span>
+              </div>
+              <div class="profile-panel">
+                <div class="profile-top">
+                  <div class="avatar-wrap">
+                    <img src="imagee.jpeg" alt="Profile photo of Naga Charitavya Madala" />
+                  </div>
+                  <div>
+                    <div class="profile-name">Naga Charitavya Madala</div>
+                    <div class="profile-role">B.Tech · CSE · SRM University-AP</div>
+                    <div class="profile-meta">Andhra Pradesh · India</div>
+                  </div>
+                </div>
+                <div class="pill-row">
+                  <span class="pill">Machine Learning</span>
+                  <span class="pill">Django & Web Dev</span>
+                  <span class="pill">Python · SQL</span>
+                  <span class="pill">Research & Publications</span>
+                </div>
+                <div class="divider"></div>
+                <div class="info-grid">
+                  <div>
+                    <div class="info-label">Email</div>
+                    <div class="info-value">
+                      <a href="mailto:mncharitavya16@gmail.com">mncharitavya16@gmail.com</a>
+                    </div>
+                  </div>
+                  <div>
+                    <div class="info-label">Phone</div>
+                    <div class="info-value">
+                      <a href="tel:+917993555515">+91 79935 55515</a>
+                    </div>
+                  </div>
+                  <div>
+                    <div class="info-label">Degree</div>
+                    <div class="info-value">B.Tech, CSE (2021–2025)</div>
+                  </div>
+                  <div>
+                    <div class="info-label">CGPA</div>
+                    <div class="info-value">7.99 / 10</div>
+                  </div>
+                  <div>
+                    <div class="info-label">Github</div>
+                    <div class="info-value"><a href="#" target="_blank">GitHub Profile</a></div>
+                  </div>
+                  <div>
+                    <div class="info-label">LinkedIn</div>
+                    <div class="info-value"><a href="#" target="_blank">LinkedIn Profile</a></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="slide-label">Slide 2 · Profile</div>
+        </section>
+
+        <!-- SLIDE 3: ABOUT (ONLY ABOUT ME) -->
+        <section class="slide" data-title="About">
+          <div class="card card-full">
+            <div>
+              <div class="card-header">
+                <h2 class="card-title">About Me</h2>
+                <span class="card-subtitle">Who I am & what I do</span>
+              </div>
+              <span class="badge">
+                <span class="badge-dot"></span>
+                Final-year · SRM University-AP
+              </span>
+              <p class="text-main" style="margin-top:0.6rem;">
+                I am <strong>Naga Charitavya Madala</strong>, an aspiring software engineer and
+                <strong>machine learning enthusiast</strong>. I enjoy turning real-world data into
+                <strong>practical, usable applications</strong>.
+              </p>
+              <p class="text-main" style="margin-top:0.5rem;">
+                My interests lie in <strong>AI, ML, data analysis</strong>, and <strong>full stack web
+                development</strong>. I have worked on <strong>emotion detection</strong>,
+                <strong>health & fitness assistants</strong>, and <strong>document intelligence
+                systems</strong>, and co-authored multiple papers in IEEE Xplore and Springer.
+              </p>
+              <div class="grid-two" style="margin-top:0.8rem;">
+                <div class="text-muted">
+                  • Comfortable presenting research and explaining technical ideas to different audiences.<br/>
+                  • Enjoy working in <strong>collaborative teams</strong> and startup-like environments.<br/>
+                  • Motivated to build products that actually <strong>solve user problems</strong>.
+                </div>
+                <div>
+                  <ul class="list-bullets">
+                    <li>Prefer clean UI and classic colour themes.</li>
+                    <li>Interested in roles that blend development + ML.</li>
+                    <li>Curious learner, always exploring new tools & frameworks.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="slide-label">Slide 3 · About Me</div>
+        </section>
+
+        <!-- SLIDE 4: SKILLS (SEPARATE) -->
+        <section class="slide" data-title="Skills">
+          <div class="card card-full">
+            <div>
+              <div class="card-header">
+                <h2 class="card-title">Skills</h2>
+                <span class="card-subtitle">Technical stack & strengths</span>
+              </div>
+              <span class="badge">
+                <span class="badge-dot"></span>
+                Development · ML · Data
+              </span>
+
+              <div class="skills-columns">
+                <div>
+                  <div class="skills-heading">Programming & Core</div>
+                  <ul class="list-bullets">
+                    <li><strong>Languages:</strong> C, Python</li>
+                    <li><strong>Paradigms:</strong> Object-Oriented, Procedural</li>
+                    <li><strong>Concepts:</strong> DSA basics, problem solving</li>
+                  </ul>
+
+                  <div class="skills-heading" style="margin-top:0.8rem;">Web & Backend</div>
+                  <ul class="list-bullets">
+                    <li><strong>Frontend:</strong> HTML, CSS, basic JavaScript</li>
+                    <li><strong>Backend:</strong> Django (Python)</li>
+                    <li><strong>Database:</strong> MySQL, SQLite</li>
+                    <li>REST-style APIs & basic authentication flows</li>
+                  </ul>
+                </div>
+
+                <div>
+                  <div class="skills-heading">Machine Learning & Data</div>
+                  <ul class="list-bullets">
+                    <li>Supervised ML (classification & regression)</li>
+                    <li>Worked with CNNs for image-based emotion detection</li>
+                    <li>Experience with hybrid & ensemble models from research work</li>
+                  </ul>
+
+                  <div class="skills-heading" style="margin-top:0.8rem;">Other</div>
+                  <ul class="list-bullets">
+                    <li>Version control with Git (basics)</li>
+                    <li>Comfortable using Jupyter / Python notebooks</li>
+                    <li>Writing structured reports & research papers</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="divider"></div>
+              <div class="pill-row">
+                <span class="pill">C</span>
+                <span class="pill">Python</span>
+                <span class="pill">HTML</span>
+                <span class="pill">CSS</span>
+                <span class="pill">JavaScript (basic)</span>
+                <span class="pill">Django</span>
+                <span class="pill">MySQL</span>
+                <span class="pill">Machine Learning</span>
+                <span class="pill">Data Analysis</span>
+              </div>
+            </div>
+          </div>
+          <div class="slide-label">Slide 4 · Skills</div>
+        </section>
+
+        <!-- SLIDE 5: ACADEMICS -->
+        <section class="slide" data-title="Academics">
+          <div class="card card-full">
+            <div>
+              <div class="card-header">
+                <h2 class="card-title">Academic Profile</h2>
+                <span class="card-subtitle">Education & grades</span>
+              </div>
+              <span class="badge">
+                <span class="badge-dot"></span>
+                B.Tech CSE · 2021–2025
+              </span>
+
+              <div class="edu-list" style="margin-top:0.7rem;">
+                <div>
+                  <div class="edu-title">Bachelor of Technology · Computer Science & Engineering</div>
+                  <div class="edu-inst">SRM University-AP · 2021 – 2025</div>
+                  <div class="edu-meta">CGPA: <strong>7.99 / 10</strong></div>
+                </div>
+                <div>
+                  <div class="edu-title">Intermediate (M.P.C)</div>
+                  <div class="edu-inst">Sri Chaitanya Jr. College · 2019 – 2021</div>
+                  <div class="edu-meta">Score: <strong>884 / 1000</strong></div>
+                </div>
+                <div>
+                  <div class="edu-title">S.S.C</div>
+                  <div class="edu-inst">Golden Rule E.M High School · 2018 – 2019</div>
+                  <div class="edu-meta">GPA: <strong>9.5 / 10</strong></div>
+                </div>
+              </div>
+
+              <div class="divider"></div>
+              <div class="text-main">
+                <strong>Core Subjects:</strong>
+              </div>
+              <div class="pill-row" style="margin-top:0.4rem;">
+                <span class="pill">Operating Systems</span>
+                <span class="pill">Design & Analysis of Algorithms</span>
+                <span class="pill">Machine Learning</span>
+                <span class="pill">Artificial Intelligence</span>
+                <span class="pill">Software Engineering</span>
+                <span class="pill">Data Science</span>
+              </div>
+            </div>
+          </div>
+          <div class="slide-label">Slide 5 · Academics & Grades</div>
+        </section>
+
+        <!-- SLIDE 6: WORK EXPERIENCE -->
+        <section class="slide" data-title="Work">
+          <div class="card card-full">
+            <div>
+              <div class="card-header">
+                <h2 class="card-title">Work Experience</h2>
+                <span class="card-subtitle">Internships & industry exposure</span>
+              </div>
+              <span class="badge">
+                <span class="badge-dot"></span>
+                Full stack & data analysis work
+              </span>
+
+              <div class="text-main" style="margin-top:0.7rem;">
+                I have worked as a <strong>software developer intern</strong> and
+                <strong>data analysis intern</strong> on real-world projects.
+              </div>
+
+              <div style="margin-top:0.7rem;">
+                <div class="edu-list">
+                  <div>
+                    <div class="edu-title">SWE Intern · Full Stack Developer</div>
+                    <div class="edu-inst">Softzant Technologies (Startup) · Nov 2024 – Apr 2025</div>
+                    <ul class="list-bullets" style="margin-top:0.2rem;">
+                      <li>Developed & maintained <strong>backend APIs</strong> and database schemas.</li>
+                      <li>Implemented responsive <strong>frontend UI</strong> for production websites.</li>
+                      <li>Contributed to two complete websites in a startup setting.</li>
+                    </ul>
+                  </div>
+                  <div>
+                    <div class="edu-title">Data Analysis in Python Intern</div>
+                    <div class="edu-inst">APSSDC · Jun 2023 – Aug 2023</div>
+                    <ul class="list-bullets" style="margin-top:0.2rem;">
+                      <li>Worked on the <strong>“SleepSense”</strong> project with real-world data.</li>
+                      <li>Performed <strong>cleaning, preprocessing, and EDA</strong> in Python.</li>
+                      <li>Studied lifestyle impact on <strong>sleep quality</strong>.</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="slide-label">Slide 6 · Work Experience</div>
+        </section>
+
+        <!-- SLIDE 7: PROJECTS -->
+        <section class="slide" data-title="Projects">
+          <div class="card card-full">
+            <div>
+              <div class="card-header">
+                <h2 class="card-title">Projects</h2>
+                <span class="card-subtitle">Hands-on technical work</span>
+              </div>
+              <span class="badge">
+                <span class="badge-dot"></span>
+                ML, web apps & real-time systems
+              </span>
+
+              <div class="edu-list" style="margin-top:0.8rem;">
+                <div>
+                  <div class="edu-title">Personalized Health & Fitness Assistant</div>
+                  <div class="edu-inst">Machine Learning · Web</div>
+                  <ul class="list-bullets">
+                    <li>ML-based assistant suggesting <strong>personalized diet & fitness plans</strong>.</li>
+                    <li>Uses user data and preferences to generate <strong>actionable routines</strong>.</li>
+                  </ul>
+                </div>
+
+                <div>
+                  <div class="edu-title">Face Emotion Detection</div>
+                  <div class="edu-inst">CNN + Fuzzy Logic</div>
+                  <ul class="list-bullets">
+                    <li>Real-time emotion detection with a dataset of <strong>36k images</strong>.</li>
+                    <li>Achieved <strong>73.34% accuracy</strong> using CNN-based model.</li>
+                    <li>Used <strong>fuzzy logic</strong> for stable predictions across lighting variations.</li>
+                  </ul>
+                </div>
+
+                <div>
+                  <div class="edu-title">Credit-Based Document Scanning System</div>
+                  <div class="edu-inst">Web App · Cathago assignment</div>
+                  <ul class="list-bullets">
+                    <li>Users get <strong>20 free scans per day</strong>; system tracks credits.</li>
+                    <li>Features <strong>authentication</strong>, admin dashboard, and scan logs.</li>
+                    <li>Built with <strong>Flask/Django</strong> and <strong>SQLite/JSON</strong> storage.</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="divider"></div>
+              <div class="text-main">
+                <strong>Tech stack:</strong> C, Python, HTML, CSS, JavaScript, MySQL, Django, basic ML libraries.
+              </div>
+            </div>
+          </div>
+          <div class="slide-label">Slide 7 · Projects</div>
+        </section>
+
+        <!-- SLIDE 8: PUBLICATIONS -->
+        <section class="slide" data-title="Publications">
+          <div class="card card-full">
+            <div>
+              <div class="card-header">
+                <h2 class="card-title">Publications</h2>
+                <span class="card-subtitle">Research contributions</span>
+              </div>
+              <span class="badge">
+                <span class="badge-dot"></span>
+                IEEE Xplore & Springer
+              </span>
+
+              <ul class="pub-list" style="margin-top:0.8rem;">
+                <li>
+                  <div class="pub-title">
+                    Exploring the Path: Machine Learning Approaches to Cardiovascular Risk Assessment
+                  </div>
+                  <div class="pub-venue">IEEE Xplore</div>
+                  <div class="text-muted">
+                    Uses algorithms like <strong>Logistic Regression</strong> and <strong>Random Forest</strong>
+                    to predict cardiovascular risk from clinical data.
+                  </div>
+                </li>
+                <li>
+                  <div class="pub-title">
+                    Improving Weather Forecast Accuracy Using Hybrid Machine Learning Algorithms
+                  </div>
+                  <div class="pub-venue">IEEE Xplore</div>
+                  <div class="text-muted">
+                    Proposes hybrid models (<strong>CatBoost–Logistic Regression</strong>,
+                    <strong>XGBoost–KNN</strong>, <strong>Gaussian Process–Decision Tree</strong>)
+                    for multi-label weather prediction.
+                  </div>
+                </li>
+                <li>
+                  <div class="pub-title">
+                    GraphFusion Sentiment Analyzer: Integrating Heterogeneous GNNs and Transformers
+                  </div>
+                  <div class="pub-venue">IEEE Xplore</div>
+                  <div class="text-muted">
+                    Combines <strong>heterogeneous GNNs</strong>, <strong>Node2Vec</strong>, and
+                    <strong>BERT-LSTM-CNN</strong> for sentiment analysis on social media graphs.
+                  </div>
+                </li>
+                <li>
+                  <div class="pub-title">
+                    Neuro-Symbolic Sentiment Analysis: Integrating Lexicon Features with Deep Learning Models
+                  </div>
+                  <div class="pub-venue">Springer</div>
+                  <div class="text-muted">
+                    Integrates <strong>lexicon-based features</strong> with
+                    <strong>Logistic Regression</strong>, <strong>SVM</strong>, <strong>Random Forests</strong>,
+                    and <strong>FCNNs</strong> for interpretable sentiment analysis.
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="slide-label">Slide 8 · Publications</div>
+        </section>
+
+        <!-- SLIDE 9: CONTACT -->
+        <section class="slide" data-title="Contact">
+          <div class="card card-full">
+            <div>
+              <div class="card-header">
+                <h2 class="card-title">Contact & Address</h2>
+                <span class="card-subtitle">Get in touch</span>
+              </div>
+              <span class="badge">
+                <span class="badge-dot"></span>
+                Open to internships & full-time roles
+              </span>
+              <p class="text-main" style="margin-top:0.6rem;">
+                You can contact me for <strong>software development</strong>,
+                <strong>data/ML</strong>, and <strong>research collaboration</strong> opportunities.
+              </p>
+
+              <div class="grid-two" style="margin-top:1rem;">
+                <div>
+                  <div class="info-grid">
+                    <div>
+                      <div class="info-label">Email</div>
+                      <div class="info-value">
+                        <a href="mailto:mncharitavya16@gmail.com">mncharitavya16@gmail.com</a>
+                      </div>
+                    </div>
+                    <div>
+                      <div class="info-label">Phone</div>
+                      <div class="info-value">
+                        <a href="tel:+917993555515">+91 79935 55515</a>
+                      </div>
+                    </div>
+                    <div>
+                      <div class="info-label">Address</div>
+                      <div class="info-value">Andhra Pradesh, India</div>
+                    </div>
+                  </div>
+                </div>
+                <div>
+                  <div class="info-grid">
+                    <div>
+                      <div class="info-label">Github</div>
+                      <div class="info-value"><a href="#" target="_blank">GitHub Profile</a></div>
+                    </div>
+                    <div>
+                      <div class="info-label">LinkedIn</div>
+                      <div class="info-value"><a href="#" target="_blank">LinkedIn Profile</a></div>
+                    </div>
+                  </div>
+                  <p class="text-muted" style="margin-top:0.6rem;">
+                    Preferably, reach out through <strong>email</strong> with a brief description of the
+                    role or project. I usually respond within a reasonable time.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="slide-label">Slide 9 · Contact & Address</div>
+        </section>
+      </div>
+
+      <!-- CONTROLS -->
+      <div class="controls">
+        <button class="ctrl-btn" id="prevBtn" aria-label="Previous slide">‹</button>
+        <button class="ctrl-btn" id="nextBtn" aria-label="Next slide">›</button>
+      </div>
+
+      <!-- DOTS -->
+      <div class="dots" id="dots"></div>
+    </div>
+  </div>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll(".slide"));
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const dotsContainer = document.getElementById("dots");
+    let current = 0;
+
+    // Create dots
+    slides.forEach((_, idx) => {
+      const dot = document.createElement("div");
+      dot.className = "dot" + (idx === 0 ? " active" : "");
+      dot.dataset.index = idx;
+      dotsContainer.appendChild(dot);
+    });
+
+    const dots = Array.from(document.querySelectorAll(".dot"));
+
+    function showSlide(index) {
+      if (index < 0) index = slides.length - 1;
+      if (index >= slides.length) index = 0;
+      slides[current].classList.remove("active");
+      dots[current].classList.remove("active");
+      current = index;
+      slides[current].classList.add("active");
+      dots[current].classList.add("active");
+    }
+
+    prevBtn.addEventListener("click", () => {
+      showSlide(current - 1);
+    });
+
+    nextBtn.addEventListener("click", () => {
+      showSlide(current + 1);
+    });
+
+    dots.forEach((dot) => {
+      dot.addEventListener("click", () => {
+        const idx = Number(dot.dataset.index);
+        showSlide(idx);
+      });
+    });
+
+    // keyboard navigation
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") showSlide(current + 1);
+      if (e.key === "ArrowLeft") showSlide(current - 1);
+    });
+
+    // Hero buttons
+    const goProfile = document.getElementById("goProfile");
+    const goAbout = document.getElementById("goAbout");
+
+    if (goProfile) {
+      goProfile.addEventListener("click", (e) => {
+        e.preventDefault();
+        showSlide(1); // profile slide
+      });
+    }
+
+    if (goAbout) {
+      goAbout.addEventListener("click", (e) => {
+        e.preventDefault();
+        showSlide(2); // about slide
+      });
+    }
+  </script>
+</body>
+</html>
